@@ -243,6 +243,7 @@ namespace Utils {
 	 void levelDownloadFailed() {
 		Manager* manager = Manager::getSharedInstance();
 		manager->downloadsFailed = true;
+		manager->saveStatus();
 		if (manager->shownDownloadsFailed) return;
 		DialogLayer* downloadFailedPopup = Utils::showFailedDownload();
 		LevelAreaInnerLayer* lail = CCScene::get()->getChildByType<LevelAreaInnerLayer>(0);
@@ -251,6 +252,7 @@ namespace Utils {
 		downloadFailedPopup->animateInRandomSide();
 		downloadFailedPopup->displayNextObject();
 		manager->shownDownloadsFailed = true;
+		manager->saveStatus();
 		Utils::highlightADoor(lail, false);
 		if (CCNode* toggler = lail->getChildByIDRecursive("secret-ending-toggle"_spr)) toggler->removeMeAndCleanup();
 		if (CCNode* label = lail->getChildByIDRecursive("secret-ending-toggle-label"_spr)) label->removeMeAndCleanup();
