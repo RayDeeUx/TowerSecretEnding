@@ -48,6 +48,7 @@ class $modify(MenuLayer) {
 		if (manager->calledAlready || !gsm) return true;
 		manager->calledAlready = true;
 		manager->completedVanillaTowerFloorOne = gsm->hasCompletedMainLevel(THE_TOWER) && gsm->hasCompletedMainLevel(THE_SEWERS) && gsm->hasCompletedMainLevel(THE_CELLAR) && gsm->hasCompletedMainLevel(THE_SECRET_HOLLOW);
+		manager->saveStatus();
 		return true;
 	}
 };
@@ -57,6 +58,7 @@ class $modify(AccountHelpLayer) {
 		AccountHelpLayer::FLAlert_Clicked(alert, btnTwo);
 		if (GameStatsManager* gsm = GameStatsManager::get(); gsm && btnTwo && alert->getTag() == 3) { // to check for unlinking account
 			Manager::getSharedInstance()->completedVanillaTowerFloorOne = gsm->hasCompletedMainLevel(THE_TOWER) && gsm->hasCompletedMainLevel(THE_SEWERS) && gsm->hasCompletedMainLevel(THE_CELLAR) && gsm->hasCompletedMainLevel(THE_SECRET_HOLLOW);
+			Manager::getSharedInstance()->saveStatus();
 		}
 	}
 };

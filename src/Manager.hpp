@@ -173,8 +173,71 @@ public:
 	bool shownCutForTime = false;
 
 	static Manager* getSharedInstance() {
-		if (!instance) instance = new Manager();
+		if (!instance) {
+			instance = new Manager();
+
+			auto mod = Mod::get();
+			instance->useCanonSpawn = mod->getSavedValue<bool>("useCanonSpawn", instance->useCanonSpawn);
+			instance->colonToggleUnlocked = mod->getSavedValue<bool>("colonToggleUnlocked", instance->colonToggleUnlocked);
+			instance->colonMode = mod->getSavedValue<bool>("colonMode", instance->colonMode);
+			std::string completedStr = mod->getSavedValue<std::string>("completedLevels", "");
+			if (!completedStr.empty()) {
+				instance->completedLevels.clear();
+				size_t start = 0;
+				while (start < completedStr.size()) {
+					size_t pos = completedStr.find(',', start);
+					std::string token = (pos == std::string::npos) ? completedStr.substr(start) : completedStr.substr(start, pos - start);
+					try {
+						instance->completedLevels.push_back(std::stoi(token));
+					} catch (...) {
+					}
+					if (pos == std::string::npos) break;
+					start = pos + 1;
+				}
+			}
+			instance->trackTime = mod->getSavedValue<bool>("trackTime", instance->trackTime);
+			instance->lockedIn = mod->getSavedValue<bool>("lockedIn", instance->lockedIn);
+			instance->bombPickupTimestamp = mod->getSavedValue<std::time_t>("bombPickupTimestamp", instance->bombPickupTimestamp);
+			instance->pauseLayerTimestamp = mod->getSavedValue<std::time_t>("pauseLayerTimestamp", instance->pauseLayerTimestamp);
+			instance->doorToShow = mod->getSavedValue<int>("doorToShow", instance->doorToShow);
+			instance->completedAtLeastOnce = mod->getSavedValue<bool>("completedAtLeastOnce", instance->completedAtLeastOnce);
+			instance->completedVanillaTowerFloorOne = mod->getSavedValue<bool>("completedVanillaTowerFloorOne", instance->completedVanillaTowerFloorOne);
+			instance->shownHeadsUpDialog = mod->getSavedValue<bool>("shownHeadsUpDialog", instance->shownHeadsUpDialog);
+			instance->isFromColonsTower = mod->getSavedValue<bool>("isFromColonsTower", instance->isFromColonsTower);
+			instance->downloadsFailed = mod->getSavedValue<bool>("downloadsFailed", instance->downloadsFailed);
+			instance->shownDownloadsFailed = mod->getSavedValue<bool>("shownDownloadsFailed", instance->shownDownloadsFailed);
+			instance->shownCutForTime = mod->getSavedValue<bool>("shownCutForTime", instance->shownCutForTime);
+		}
 		return instance;
 	}
 
+	void saveStatus() {
+		if (!instance) return;
+
+		auto mod = Mod::get();
+		// persist each field separately so that we can change the structure of
+		// Manager without breaking saved data.  See getSharedInstance() above.
+		mod->setSavedValue<bool>("useCanonSpawn", useCanonSpawn);
+		mod->setSavedValue<bool>("colonToggleUnlocked", colonToggleUnlocked);
+		mod->setSavedValue<bool>("colonMode", colonMode);
+		// serialize completedLevels to a comma-separated string
+		std::string completedStr;
+		for (size_t i = 0; i < completedLevels.size(); ++i) {
+			if (i) completedStr.push_back(',');
+			completedStr += std::to_string(completedLevels[i]);
+		}
+		mod->setSavedValue<std::string>("completedLevels", completedStr);
+		mod->setSavedValue<bool>("trackTime", trackTime);
+		mod->setSavedValue<bool>("lockedIn", lockedIn);
+		mod->setSavedValue<std::time_t>("bombPickupTimestamp", bombPickupTimestamp);
+		mod->setSavedValue<std::time_t>("pauseLayerTimestamp", pauseLayerTimestamp);
+		mod->setSavedValue<int>("doorToShow", doorToShow);
+		mod->setSavedValue<bool>("completedAtLeastOnce", completedAtLeastOnce);
+		mod->setSavedValue<bool>("completedVanillaTowerFloorOne", completedVanillaTowerFloorOne);
+		mod->setSavedValue<bool>("shownHeadsUpDialog", shownHeadsUpDialog);
+		mod->setSavedValue<bool>("isFromColonsTower", isFromColonsTower);
+		mod->setSavedValue<bool>("downloadsFailed", downloadsFailed);
+		mod->setSavedValue<bool>("shownDownloadsFailed", shownDownloadsFailed);
+		mod->setSavedValue<bool>("shownCutForTime", shownCutForTime);
+	}
 };

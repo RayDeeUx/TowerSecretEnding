@@ -80,6 +80,7 @@ class $modify(MyLevelAreaInnerLayer, LevelAreaInnerLayer) {
 		if (!sender || !manager->completedVanillaTowerFloorOne) return; // click on it like a sane and sober human would, for chrissake!
 		// just toggles the control. nothing crazy
 		manager->colonMode = !manager->colonMode;
+		manager->saveStatus();
 		Utils::highlightADoor(this, manager->colonMode);
 	}
 	bool init(bool returningFromTowerLevel) {
@@ -93,6 +94,7 @@ class $modify(MyLevelAreaInnerLayer, LevelAreaInnerLayer) {
 				headsUp->animateInRandomSide();
 				headsUp->displayNextObject();
 				manager->shownHeadsUpDialog = true;
+				manager->saveStatus();
 			}
 			return true;
 		}
@@ -207,6 +209,7 @@ class $modify(MyLevelAreaInnerLayer, LevelAreaInnerLayer) {
 
 		FMODAudioEngine::get()->playEffect("playSound_01.ogg"); // since we're not calling the original function, mimic vanilla behavior with SFX
 		manager->isFromColonsTower = true; // set to true before creating playlayer
+		manager->saveStatus();
 		CCScene* playScene = PlayLayer::scene(colonsLevel, false, false);
 		if (!playScene) {
 			Utils::logErrorCustomFormat("CCScene from calling PlayLayer::scene", robtopsID, colonsID);
@@ -254,6 +257,7 @@ class $modify(MyGameManager, GameManager) {
 		if (colonsID == THE_DEEP_SEWERS && !manager->useCanonSpawn) return GameManager::returnToLastScene(level);
 		manager->useCanonSpawn = false;
 		manager->isFromColonsTower = false;
+		manager->saveStatus();
 
 		const bool sameSize = manager->completedLevels.size() == manager->correctCompletionOrder.size();
 		bool shouldShowDialog = sameSize; // this is NOT a definitive declaration. still need to loop through vectors
@@ -274,6 +278,7 @@ class $modify(MyGameManager, GameManager) {
 				manager->completedLevels.clear();
 				manager->colonToggleUnlocked = false;
 				manager->completedAtLeastOnce = true; // let's be honest, endcredits for this mod are more important
+				manager->saveStatus();
 			}
 		}
 
@@ -330,6 +335,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		if (const bool completed = IS_LEVEL_COMPLETE(levelID); !completed) {
 			manager->completedLevels.push_back(levelID);
 			if (Utils::getString("explorationMode") != "Free Roam") manager->doorToShow += 1;
+			manager->saveStatus();
 		}
 
 		UPDATE_DEBUG_LABEL(this->getParent(), PlayLayer::levelComplete())
@@ -342,6 +348,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		manager->pauseLayerTimestamp = std::time(nullptr);
 		manager->trackTime = false;
 		if (manager->colonToggleUnlocked) manager->lockedIn = true;
+		manager->saveStatus();
 		PlayLayer::onQuit();
 	}
 };
@@ -353,6 +360,7 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 			Manager* manager = Manager::getSharedInstance();
 			manager->bombPickupTimestamp = std::time(nullptr);
 			manager->trackTime = true;
+			manager->saveStatus();
 		}
 	}
 };
@@ -370,6 +378,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 			manager->doorToShow = 1;
 			manager->colonMode = true; // so the toggle is visually correct when entering LevelAreaInnerLayer
 		}
+		manager->saveStatus();
 
 		UPDATE_DEBUG_LABEL(CCScene::get(), PauseLayer::customSetup())
 		PauseLayer::customSetup();
@@ -381,6 +390,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 			manager->colonToggleUnlocked = false; // so the toggle doesn't get added when entering LevelAreaInnerLayer
 			manager->colonMode = false; // so the player has to redo the secret ending
 			manager->doorToShow = -1;
+			manager->saveStatus();
 		}
 		UPDATE_DEBUG_LABEL(CCScene::get(), PauseLayer::onResume(sender))
 		PauseLayer::onResume(sender);
