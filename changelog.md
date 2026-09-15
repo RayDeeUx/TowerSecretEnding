@@ -1,4 +1,6 @@
 # TowerSecretEnding Changelog
+## v1.0.3
+- Minor refactors.
 ## v1.0.2
 - Port to Geode 5.0.0-beta.1 and GD 2.2081.
 ## v1.0.1

@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.1",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux_colon.towersecretending",
 	"name": "TowerSecretEnding",
-	"version": "v1.0.2",
+	"version": "v1.0.3",
 	"developers": ["Colon", "RayDeeUx"],
 	"description": "The Secret Ending to Floor 1 of The Tower!",
-	"repository": "https://github.com/RayDeeUx/TowerSecretEnding",
+	"repository": "https://codeberg.org/RayDeeUx/TowerSecretEnding",
 	"resources": {
 		"sprites": [
 			"resources/*.png"
