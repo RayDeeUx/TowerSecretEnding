@@ -42,8 +42,7 @@ class $modify(EndLevelLayer) {
 $on_game(Loaded) {
 	Manager* manager = Manager::getSharedInstance();
 	GameStatsManager* gsm = GameStatsManager::get();
-	if (!gsm) return true;
-	manager->completedVanillaTowerFloorOne = gsm->hasCompletedMainLevel(THE_TOWER) && gsm->hasCompletedMainLevel(THE_SEWERS) && gsm->hasCompletedMainLevel(THE_CELLAR) && gsm->hasCompletedMainLevel(THE_SECRET_HOLLOW);
+	if (gsm) manager->completedVanillaTowerFloorOne = gsm->hasCompletedMainLevel(THE_TOWER) && gsm->hasCompletedMainLevel(THE_SEWERS) && gsm->hasCompletedMainLevel(THE_CELLAR) && gsm->hasCompletedMainLevel(THE_SECRET_HOLLOW);
 };
 
 class $modify(AccountHelpLayer) {
