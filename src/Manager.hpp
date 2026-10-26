@@ -122,11 +122,7 @@ public:
 		{"Capeling", 1, 0, 3, 3, false, UserType::Modder,
 			{"Putting up with an \"RTFM\"-worthy question"},
 			"https://github.com/Capeling"
-		},
-		{"OmgRod", 165, 104, 100, 100, false, UserType::Modder,
-			{"For their (albeit late) efforts <ca>o7</c>"},
-			"https://github.com/OmgRod"
-		},
+		}
 	};
 
 	// for the deep sewers specifically
