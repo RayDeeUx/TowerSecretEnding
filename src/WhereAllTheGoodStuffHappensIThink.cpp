@@ -347,7 +347,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 };
 
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
-	virtual void spawnGroup(int groupBeingSpawned, bool p1, double p2, gd::vector<int> const& p3, int p4, int p5) {
+	virtual void spawnGroup(int groupBeingSpawned, bool p1, double p2, std::vector<int> const& p3, int p4, int p5) {
 		GJBaseGameLayer::spawnGroup(groupBeingSpawned, p1, p2, p3, p4, p5);
 		if (PlayLayer::get() && groupBeingSpawned == 105 && this->m_level && this->PLAYLAYER_LEVEL_ID == THE_CELLAR && IS_OFFICIAL_LEVEL) {
 			Manager* manager = Manager::getSharedInstance();
@@ -388,7 +388,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 };
 
 class $modify(MyEffectGameObject, EffectGameObject) {
-	void triggerObject(GJBaseGameLayer* gjbgl, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer* gjbgl, int p1, std::vector<int> const* p2) {
 		if (PLAYING_DEEP_SEWERS_FROM_NOT_TOWER) return EffectGameObject::triggerObject(gjbgl, p1, p2);
 		for (int i = 0; i < this->m_groupCount; i++) {
 			if (this->m_groups->at(i) != 900) continue;
@@ -400,7 +400,7 @@ class $modify(MyEffectGameObject, EffectGameObject) {
 };
 
 class $modify(MyCameraTriggerGameObject, CameraTriggerGameObject) {
-	void triggerObject(GJBaseGameLayer* gjbgl, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer* gjbgl, int p1, std::vector<int> const* p2) {
 		if (PLAYING_DEEP_SEWERS_FROM_NOT_TOWER) return CameraTriggerGameObject::triggerObject(gjbgl, p1, p2);
 		for (int i = 0; i < this->m_groupCount; i++) {
 			if (this->m_groups->at(i) != 900) continue;
@@ -450,7 +450,7 @@ might as well leave this code here for posterity in case things change again.
 */
 /*
 class $modify(MySpawnTriggerGameObject, SpawnTriggerGameObject) {
-	void triggerObject(GJBaseGameLayer* gjbgl, int p1, gd::vector<int> const* p2){
+	void triggerObject(GJBaseGameLayer* gjbgl, int p1, std::vector<int> const* p2){
 		PlayLayer* pl = PlayLayer::get();
 		if (!pl || gjbgl != pl || !pl->m_level || pl->PLAYLAYER_LEVEL_ID != THE_DEEP_SEWERS || pl->m_levelSettings->m_spawnGroup != 81) return SpawnTriggerGameObject::triggerObject(gjbgl, p1, p2);
 		log::info("this->m_objectID: {}", this->m_objectID);
