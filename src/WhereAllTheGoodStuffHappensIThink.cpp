@@ -207,7 +207,7 @@ class $modify(MyLevelAreaInnerLayer, LevelAreaInnerLayer) {
 
 		FMODAudioEngine::get()->playEffect("playSound_01.ogg"); // since we're not calling the original function, mimic vanilla behavior with SFX
 		manager->isFromColonsTower = true; // set to true before creating playlayer
-		CCScene* playScene = PlayLayer::scene(colonsLevel, false, false);
+		CCScene* playScene = PlayLayer::scene(colonsLevel, false);
 		if (!playScene) {
 			Utils::logErrorCustomFormat("CCScene from calling PlayLayer::scene", robtopsID, colonsID);
 			return LevelAreaInnerLayer::onDoor(sender);
